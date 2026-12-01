@@ -18,7 +18,7 @@
         "@lottiefiles/dotlottie-wc": "^0.10.0",
         "@material/animation": "^14.0.0",
         "astro": "^7.4.12",
-        "bootstrap": "^5.3.8",
+        "bootstrap": "^5.3.9",
         "sass": "^1.107.0"
     },
     "devDependencies": {
