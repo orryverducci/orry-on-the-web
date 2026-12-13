@@ -11,7 +11,8 @@ const { navigation = true } = Astro.props;
 // Set the site logo
 let logo: string;
 let date: Date = new Date();
-if (date.getMonth() != 12) {
+console.log(date.getMonth());
+if (date.getMonth() != 11) {
     logo = "/images/logo.svg#logo";
 } else {
     logo = "/images/logo.svg#xmas-logo"
