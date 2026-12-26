@@ -4,16 +4,18 @@ import { Icon } from "@dallay/astro-icon/components";
 ---
 
 <Layout description="The online home of Orry Verducci." navigation={false}>
-	<main>
-		<div id="bio">
-			<img src="/images/profile-pic.jpg" alt="Headshot of Orry Verducci" class="profile-pic" decoding="async" />
-			<div class="text-block">
-				<div class="heading">
-					<h1>Hey, I'm Orry</h1>
-					<dotlottie-wc src="/animations/wave.json" autoplay loop speed="0.7"></dotlottie-wc>
+	<main class="split-page">
+		<div id="sidebar">
+			<div class="sidebar-content">
+				<img src="/images/profile-pic.jpg" alt="Headshot of Orry Verducci" class="profile-pic" decoding="async" />
+				<div class="text-block">
+					<div class="heading">
+						<h1>Hey, I'm Orry</h1>
+						<dotlottie-wc src="/animations/wave.json" autoplay loop speed="0.7"></dotlottie-wc>
+					</div>
+					<p>Welcome to my corner of the web!</p>
+					<p>I'm a Broadcast Engineer working in radio and television, based in <a href="https://en.wikipedia.org/wiki/Cambridgeshire" target="_blank" rel="noopener noreferrer">Cambridgeshire</a> and <a href="https://en.wikipedia.org/wiki/London" target="_blank" rel="noopener noreferrer">London</a> UK.</p>
 				</div>
-				<p>Welcome to my corner of the web!</p>
-				<p>I'm a Broadcast Engineer working in radio and television, based in <a href="https://en.wikipedia.org/wiki/Cambridgeshire" target="_blank" rel="noopener noreferrer">Cambridgeshire</a> and <a href="https://en.wikipedia.org/wiki/London" target="_blank" rel="noopener noreferrer">London</a> UK.</p>
 			</div>
 		</div>
 		<div id="content">
@@ -81,14 +83,7 @@ import { Icon } from "@dallay/astro-icon/components";
 	@use "@material/animation";
 
     main {
-		display: flex;
-		flex-direction: column;
-		padding: 0;
-		text-align: center;
-
 		@include media-breakpoint-up(large) {
-			text-align: left;
-			flex-direction: row;
 			font-size: 1.2rem;
 		}
 
@@ -97,42 +92,29 @@ import { Icon } from "@dallay/astro-icon/components";
 		}
 	}
 
-	#bio {
-		align-items: center;
+	#sidebar {
 		background: linear-gradient(135deg in oklch, colour(purple, 800), colour(purple, 100));
 		color: #fff;
-		display: flex;
-		flex-direction: column;
-		gap: 1.4em;
-		padding: 5rem 2rem 3rem 2rem;
-
-		a {
-			color: inherit;
-			text-decoration: underline 0.05em rgba(255, 255, 255, 0);
-
-			&:hover {
-				text-decoration-color: rgba(255, 255, 255, 1);
-			}
-		}
-
-		@include media-breakpoint-only(medium) {
-			flex-direction: row;
-			gap: 2em;
-			padding: 5rem 3rem 3rem 3rem;
-			text-align: left;
-		}
 
 		@include media-breakpoint-up(large) {
-			align-items: flex-start;
 			flex: 0 0 50dvw;
-			justify-content: center;
-			padding: 4rem 2rem 2rem 10dvw;
 		}
 
 		@media (prefers-color-scheme: dark) {
 			background: linear-gradient(135deg in oklch, dark-colour(purple, 800), dark-colour(purple, 100));
-            color: colour(grey, 200);
         }
+	}
+
+	.sidebar-content {
+		@include media-breakpoint-only(medium) {
+			flex-direction: row;
+			gap: 2em;
+			text-align: left;
+		}
+
+		@include media-breakpoint-up(large) {
+			width: 50dvw;
+		}
 	}
 
 	.profile-pic {
@@ -183,14 +165,9 @@ import { Icon } from "@dallay/astro-icon/components";
 	}
 
 	#content {
-		display: flex;
-		gap: 2rem;
-		flex-direction: column;
-		justify-content: center;
 		padding: 3rem 2rem;
 
 		@include media-breakpoint-up(large) {
-			flex: 0 0 50dvw;
 			padding: 4rem 3rem;
 		}
 	}

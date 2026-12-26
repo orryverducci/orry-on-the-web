@@ -99,17 +99,6 @@ Want to see the source code for this site? Head over to https://github.com/orryv
         }
     }
 
-    main {
-        min-height: 100svh;
-        padding-top: 3rem;
-        position: relative;
-        z-index: 1;
-
-        @include media-breakpoint-up(xl) {
-            padding-top: 2.5rem;
-        }
-    }
-
     a {
         color: colour(purple, 500);
         text-decoration: underline 0.05em colour(purple, 500, 0);
@@ -126,6 +115,83 @@ Want to see the source code for this site? Head over to https://github.com/orryv
 
             @media (prefers-color-scheme: dark) {
                 text-decoration-color: colour(purple, 200);
+            }
+        }
+    }
+
+    main {
+        min-height: 100svh;
+        padding-top: 3rem;
+        position: relative;
+        z-index: 1;
+
+        @include media-breakpoint-up(xl) {
+            padding-top: 2.5rem;
+        }
+    }
+
+    .split-page {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+
+        @include media-breakpoint-up(large) {
+            flex-direction: row;
+        }
+
+        #sidebar {
+            display: flex;
+            isolation: isolate;
+            overflow: hidden;
+            text-align: center;
+
+            a {
+                color: inherit;
+                text-decoration: underline 0.05em rgba(255, 255, 255, 0);
+
+                &:hover {
+                    text-decoration-color: rgba(255, 255, 255, 1);
+                }
+            }
+
+            @include media-breakpoint-up(large) {
+                flex: 0 0 35dvw;
+                text-align: left;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                color: colour(grey, 200);
+            }
+        }
+
+        .sidebar-content {
+            align-items: center;
+            display: flex;
+		    flex-direction: column;
+            gap: 1.4em;
+            padding: 5rem 2rem 3rem 2rem;
+
+            @include media-breakpoint-only(medium) {
+                padding: 5.5rem 3rem 3rem 3rem;
+            }
+
+            @include media-breakpoint-up(large) {
+                align-items: flex-start;
+                justify-content: center;
+                padding: 5.5rem 3rem 4rem 10dvw;
+                width: 35dvw;
+            }
+        }
+
+        #content {
+            display: flex;
+            gap: 2rem;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem 2rem 3rem 2rem;
+
+            @include media-breakpoint-up(medium) {
+                padding: 5.5rem 3rem 4rem 3rem;
             }
         }
     }
