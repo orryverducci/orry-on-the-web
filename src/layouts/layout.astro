@@ -42,6 +42,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     import { Application } from "@hotwired/stimulus";
     import "@lottiefiles/dotlottie-wc";
     import HeaderController from "../controllers/header_controller.ts";
+    import HomeController from "../controllers/home_controller.ts";
     import Error404Controller from "../controllers/error404_controller.ts";
 
     let helloFiglet:string = String.raw`%c  _   _      _ _       _
@@ -57,6 +58,7 @@ Want to see the source code for this site? Head over to https://github.com/orryv
     const application:Application = Application.start();
 
     application.register("header", HeaderController);
+    application.register("home", HomeController);
     application.register("error404", Error404Controller);
 </script>
 

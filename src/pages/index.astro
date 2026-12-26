@@ -4,7 +4,7 @@ import { Icon } from "@dallay/astro-icon/components";
 ---
 
 <Layout description="The online home of Orry Verducci." navigation={false}>
-	<main class="split-page">
+	<main class="split-page" data-controller="home">
 		<div id="sidebar">
 			<div class="sidebar-content">
 				<img src="/images/profile-pic.jpg" alt="Headshot of Orry Verducci" class="profile-pic" decoding="async" />
@@ -21,8 +21,8 @@ import { Icon } from "@dallay/astro-icon/components";
 		<div id="content">
 			<ul id="navigation">
 				<li>
-					<a class="about" href="#">
-						<Icon name="andrsrxn:face-smile" role="img" aria-label="Instagram" />
+					<a class="about" href="#" data-action="mouseenter->home#enter mouseleave->home#leave">
+						<dotlottie-wc src="/animations/smile.json" loop></dotlottie-wc>
 						<div>
 							<strong>About Me</strong>
 							Find out more about me and what I do.
@@ -31,8 +31,8 @@ import { Icon } from "@dallay/astro-icon/components";
 					</a>
 				</li>
 				<li>
-					<a class="apps" href="#">
-						<Icon name="andrsrxn:browser-cursor-click" role="img" aria-label="Instagram" />
+					<a class="apps" href="#" data-action="mouseenter->home#enter mouseleave->home#leave">
+						<dotlottie-wc src="/animations/laptop.json" loop></dotlottie-wc>
 						<div>
 							<strong>Apps</strong>
 							Discover the apps I've made.
@@ -41,8 +41,8 @@ import { Icon } from "@dallay/astro-icon/components";
 					</a>
 				</li>
 				<li>
-					<a class="photos" href="#">
-						<Icon name="andrsrxn:image" role="img" aria-label="Instagram" />
+					<a class="photos" href="#" data-action="mouseenter->home#enter mouseleave->home#leave">
+						<dotlottie-wc src="/animations/picture.json" loop></dotlottie-wc>
 						<div>
 							<strong>Photos</strong>
 							Come see the world through my lens.
@@ -51,8 +51,8 @@ import { Icon } from "@dallay/astro-icon/components";
 					</a>
 				</li>
 				<li>
-					<a class="contact" href="#">
-						<Icon name="andrsrxn:mail" role="img" aria-label="Instagram" />
+					<a class="contact" href="#" data-action="mouseenter->home#enter mouseleave->home#leave">
+						<dotlottie-wc src="/animations/speech.json" loop></dotlottie-wc>
 						<div>
 							<strong>Contact Me</strong>
 							Get in touch with me.
@@ -159,7 +159,6 @@ import { Icon } from "@dallay/astro-icon/components";
 	}
 
 	dotlottie-wc {
-		display: inline-block;
 		height: 2em;
 		width: 2em;
 	}
@@ -189,11 +188,8 @@ import { Icon } from "@dallay/astro-icon/components";
 			text-decoration: none;
 		}
 
-		svg {
+		dotlottie-wc {
 			flex: 0 0 auto;
-			height: 2rem;
-			transition: color 0.2s linear;
-			width: 2rem;
 		}
 
 		div {
@@ -216,38 +212,6 @@ import { Icon } from "@dallay/astro-icon/components";
 
 		strong {
 			display: block;
-		}
-	}
-
-	.about:hover svg {
-		color: colour(orange, 200);
-
-		@media (prefers-color-scheme: dark) {
-			color: colour(orange, 100);
-		}
-	}
-
-	.apps:hover svg {
-		color: colour(green, 200);
-
-		@media (prefers-color-scheme: dark) {
-			color: colour(green, 100);
-		}
-	}
-
-	.photos:hover svg {
-		color: colour(blue, 200);
-
-		@media (prefers-color-scheme: dark) {
-			color: colour(blue, 100);
-		}
-	}
-
-	.contact:hover svg {
-		color: colour(cherry, 200);
-
-		@media (prefers-color-scheme: dark) {
-			color: colour(cherry, 100);
 		}
 	}
 
