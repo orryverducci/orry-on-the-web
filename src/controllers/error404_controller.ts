@@ -11,8 +11,6 @@ export default class extends Controller {
     then!: number;
 
     connect(): void {
-        console.log("hi");
-
         if (!this.hasBackgroundTarget) {
             return;
         }
