@@ -1,5 +1,5 @@
 {
-  "assets": {
-    "directory": "./dist"
-  }
+    "assets": {
+        "directory": "./dist"
+    }
 }
