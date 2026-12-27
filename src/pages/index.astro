@@ -92,28 +92,38 @@ import { Icon } from "@dallay/astro-icon/components";
 		}
 	}
 
-	#sidebar {
-		background: linear-gradient(135deg in oklch, colour(purple, 800), colour(purple, 100));
-		color: #fff;
+	.split-page {
+		#sidebar {
+			background: linear-gradient(135deg in oklch, colour(purple, 800), colour(purple, 100));
+			color: #fff;
 
-		@include media-breakpoint-up(large) {
-			flex: 0 0 50dvw;
+			@include media-breakpoint-up(large) {
+				flex: 0 0 50dvw;
+			}
+
+			@media (prefers-color-scheme: dark) {
+				background: linear-gradient(135deg in oklch, dark-colour(purple, 800), dark-colour(purple, 100));
+			}
 		}
 
-		@media (prefers-color-scheme: dark) {
-			background: linear-gradient(135deg in oklch, dark-colour(purple, 800), dark-colour(purple, 100));
-        }
-	}
+		.sidebar-content {
+			@include media-breakpoint-only(medium) {
+				flex-direction: row;
+				gap: 2em;
+				text-align: left;
+			}
 
-	.sidebar-content {
-		@include media-breakpoint-only(medium) {
-			flex-direction: row;
-			gap: 2em;
-			text-align: left;
+			@include media-breakpoint-up(large) {
+				width: 50dvw;
+			}
 		}
 
-		@include media-breakpoint-up(large) {
-			width: 50dvw;
+		#content {
+			padding: 3rem 2rem;
+
+			@include media-breakpoint-up(large) {
+				padding: 4rem 3rem;
+			}
 		}
 	}
 
@@ -161,14 +171,6 @@ import { Icon } from "@dallay/astro-icon/components";
 	dotlottie-wc {
 		height: 2em;
 		width: 2em;
-	}
-
-	#content {
-		padding: 3rem 2rem;
-
-		@include media-breakpoint-up(large) {
-			padding: 4rem 3rem;
-		}
 	}
 
 	#navigation {
