@@ -143,6 +143,7 @@ Want to see the source code for this site? Head over to https://github.com/orryv
 
         #sidebar {
             display: flex;
+            flex-direction: column;
             isolation: isolate;
             overflow: hidden;
             text-align: center;
@@ -158,6 +159,7 @@ Want to see the source code for this site? Head over to https://github.com/orryv
 
             @include media-breakpoint-up(large) {
                 flex: 0 0 35dvw;
+                flex-direction: row;
                 text-align: left;
             }
 
