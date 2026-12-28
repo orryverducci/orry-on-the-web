@@ -2,11 +2,6 @@ async function addHeaders(context: EventContext<unknown, string, Record<string, 
     // Get the response
     let response: Response = await context.next();
 
-    // Return the response if it's not a successful one
-    if (response.status != 200) {
-        return response;
-    }
-
     // Get the request URL
     let url: URL = new URL(context.request.url);
 
