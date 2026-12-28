@@ -28,7 +28,7 @@ export default class extends Controller {
 
     disconnect(): void {
         this.cancelAnimation = true;
-        window.removeEventListener("resize", this.resize.bind(this))
+        window.onresize = null;
     }
 
     animate(): void {
