@@ -6,6 +6,7 @@ dist/
 .output/
 functions/\[\[path\]\].js
 .wrangler/
+.cloudflare/
 
 # Environment variables
 .env
