@@ -18,7 +18,7 @@
         "@lottiefiles/dotlottie-wc": "^0.12.5",
         "@material/animation": "^14.0.0",
         "astro": "^7.5.4",
-        "sass": "^1.108.2"
+        "sass": "^2.3.0"
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
